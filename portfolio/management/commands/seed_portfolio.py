@@ -20,7 +20,7 @@ PROFILE = {
            "Naval Forces, planning support operations across supply, maintenance and logistics and keeping "
            "inventory audit-ready. Trained in production planning, operations research, simulation and cost "
            "analysis, and works in Excel, Python and SQL. Has built three live web products and a timed trivia "
-           "game end to end, and trained reinforcement-learning agents during an Erasmus+ research internship "
+           "game end to end, and trained reinforcement-learning agents during an Erasmus+ internship "
            "in Italy.",
     "email": "alpervssn@gmail.com",
     "phone": "+90 542 795 33 57",
@@ -52,7 +52,7 @@ EXPERIENCE = [
       "Led teams to organise unit activities and events on schedule"]),
     ("Reinforcement Learning Intern (Erasmus+)", "UNIMORE", "Modena, Italy", date(2024, 9, 1), date(2025, 3, 1),
      ["Developed, trained and evaluated reinforcement learning agents in Python for sequential decision-making",
-      "Designed experiments, tuned hyperparameters and presented results to the research group"]),
+      "Designed experiments, tuned hyperparameters and presented results to the team"]),
     ("Logistics Intern", "Uzer Makina", "Türkiye", date(2023, 7, 1), date(2023, 8, 1),
      ["Coordinated international shipments with suppliers, customers and freight forwarders"]),
 ]
