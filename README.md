@@ -1,5 +1,11 @@
 # Alper Sancılı — Portfolio
 
+**Live:** https://alpersancili.vercel.app
+
+> 🤖 I built this website with **[Claude Code](https://claude.com/claude-code)**, Anthropic's AI coding agent. I wrote the spec ([docs/PORTFOLIO_SPEC.md](docs/PORTFOLIO_SPEC.md)), and Claude Code built and tested it with me, then deployed it: Django models and admin, templates, a pytest suite, security hardening and the Vercel + Neon + Supabase setup.
+
+**Stack:** Django 5 · Tailwind CSS · Neon Postgres · Supabase Storage · Vercel · pytest
+
 Django 5 portfolio site. Content is managed in the Django admin. It is hosted for free on **Vercel**, with the database on **Neon** and file storage in a **Supabase** bucket (`portfolio-media` in the `kararsizim` project). Full spec: [docs/PORTFOLIO_SPEC.md](docs/PORTFOLIO_SPEC.md).
 
 ## Local development

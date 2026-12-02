@@ -249,9 +249,13 @@ class ProjectImage(Ordered):
         return self.caption or f"Image {self.pk}"
 
 
+# Only document/data types. Blocks .html/.svg/.js etc., which a browser could run from the public bucket.
+DOWNLOAD_EXTS = ["pdf", "xlsx", "xlsm", "xls", "csv", "sql", "txt", "docx", "pptx", "pbix", "zip", "json", "ipynb"]
+
+
 class ProjectFile(Ordered):
     project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="files")
-    file = models.FileField(upload_to="projects/files/", blank=True,
+    file = models.FileField(upload_to="projects/files/", blank=True, validators=[FileExtensionValidator(DOWNLOAD_EXTS)],
                             help_text="Files under 4 MB. For bigger files upload in Supabase and paste the URL below.")
     external_url = models.URLField(blank=True, max_length=500)
     label = models.CharField(max_length=120)

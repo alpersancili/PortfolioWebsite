@@ -21,4 +21,5 @@ class ContentSecurityPolicyMiddleware:
         response = self.get_response(request)
         if not request.path.startswith("/" + settings.ADMIN_URL):
             response.setdefault("Content-Security-Policy", CSP)
+            response.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=()")
         return response

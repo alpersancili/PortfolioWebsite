@@ -155,3 +155,27 @@ def test_seed_is_idempotent():
                       m.Experience.objects.count(), m.Tool.objects.count()]
     assert counts[0] == 5 and counts[1] == 7
     assert not m.SocialLink.objects.filter(url="TODO").exists()
+
+
+def test_download_rejects_executable_types():
+    from django.core.files.uploadedfile import SimpleUploadedFile
+    p = make_project()
+    bad = m.ProjectFile(project=p, label="x", file=SimpleUploadedFile("evil.html", b"<script>"))
+    with pytest.raises(ValidationError):
+        bad.full_clean()
+    ok = m.ProjectFile(project=p, label="x", file=SimpleUploadedFile("model.xlsx", b"data"))
+    ok.full_clean()
+
+
+def test_security_headers(client):
+    r = client.get("/")
+    assert r["X-Frame-Options"] == "DENY"
+    assert "camera=()" in r["Permissions-Policy"]
+    assert r["X-Content-Type-Options"] == "nosniff"
+
+
+def test_no_inline_scripts_in_public_pages(client, profile):
+    import re
+    html = client.get("/").content.decode()
+    inline = [s for s in re.findall(r"<script(?![^>]*\bsrc=)[^>]*>", html) if "ld+json" not in s]
+    assert inline == []
