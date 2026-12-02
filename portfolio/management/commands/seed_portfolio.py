@@ -24,7 +24,7 @@ PROFILE = {
            "in Italy.",
     "email": "alpervssn@gmail.com",
     "phone": "+90 542 795 33 57",
-    "location": "Antalya, Türkiye · Open to relocation",
+    "location": "Antalya, Türkiye",
     "meta_description": "Alper Sancılı — Industrial Engineer. Websites, mobile apps, Excel, Power BI, SQL, "
                         "AI automation and data science projects.",
     "ai_content_title": "AI content creation",
@@ -36,9 +36,10 @@ PROFILE = {
 SOCIAL = [
     ("personal", "linkedin", "https://www.linkedin.com/in/alpersancili"),
     ("personal", "github", "https://github.com/alpersancili"),
-    ("personal", "instagram", "TODO"),
-    ("ai_content", "instagram", "TODO"),
-    ("ai_content", "youtube", "TODO"),
+    ("personal", "instagram", "https://www.instagram.com/alpersancili/"),
+    ("personal", "youtube", "https://www.youtube.com/@alpersancili"),
+    ("ai_content", "instagram", "https://www.instagram.com/fortysecondwonder/"),
+    ("ai_content", "youtube", "https://www.youtube.com/@FortySecondWonder"),
 ]
 
 CATEGORIES = ["Excel", "SQL", "Power BI", "AI Automation", "Website", "Mobile App", "Data & ML"]
