@@ -33,3 +33,6 @@
   .prose-site a { @apply text-accent underline dark:text-blue-300; }
   .prose-site code { @apply rounded bg-zinc-100 px-1 text-sm dark:bg-zinc-800; }
 }
+
+/* Dark mode: zinc-500 text fails WCAG AA contrast on zinc-950, so lift it to zinc-400. */
+.dark .text-zinc-500 { color: theme("colors.zinc.400"); }
