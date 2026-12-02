@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@layer base {
+  html { font-family: "Inter", system-ui, sans-serif; font-size: 17px; line-height: 1.6; }
+  :focus-visible { outline: 2px solid #1E40AF; outline-offset: 2px; }
+  .dark :focus-visible { outline-color: #93c5fd; }
+}
+
+@layer components {
+  .container-site { @apply mx-auto w-full max-w-[1100px] px-5 md:px-8; }
+  .section-title { @apply mb-8 text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400; }
+  .btn { @apply inline-flex items-center gap-2 rounded-md border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-900 transition-colors hover:border-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-500; }
+  .btn-primary { @apply border-accent bg-accent text-white hover:border-blue-900 hover:bg-blue-900 dark:border-blue-500 dark:bg-blue-600 dark:hover:bg-blue-500; }
+  .icon-btn { @apply inline-flex h-10 w-10 items-center justify-center rounded-md text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800; }
+  .nav-link { @apply text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100; }
+  .nav-active { @apply font-medium text-zinc-900 dark:text-zinc-100; }
+  .chip { @apply rounded-full border border-zinc-300 px-3 py-1 text-sm text-zinc-600 hover:border-zinc-500 dark:border-zinc-700 dark:text-zinc-400; }
+  .chip-active { @apply border-accent bg-accent text-white hover:border-accent dark:border-blue-500 dark:bg-blue-600 dark:text-white; }
+  .menu-open { @apply absolute left-0 right-0 top-16 flex flex-col items-start gap-4 border-b border-zinc-200 bg-white px-5 py-5 dark:border-zinc-800 dark:bg-zinc-950; }
+  .prose-site h2 { @apply mb-3 mt-10 text-xl font-semibold first:mt-0; }
+  .prose-site p { @apply mb-4 text-zinc-700 dark:text-zinc-300; }
+  .prose-site ul { @apply mb-4 list-disc space-y-1 pl-5 text-zinc-700 dark:text-zinc-300; }
+  .prose-site ol { @apply mb-4 list-decimal space-y-1 pl-5; }
+  .prose-site a { @apply text-accent underline dark:text-blue-300; }
+  .prose-site code { @apply rounded bg-zinc-100 px-1 text-sm dark:bg-zinc-800; }
+}

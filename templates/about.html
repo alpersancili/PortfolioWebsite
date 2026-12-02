@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% load portfolio_tags %}
+{% block title %}About · {{ profile.full_name|default:"Alper Sancılı" }}{% endblock %}
+{% block content %}
+<section class="grid gap-10 py-16 md:grid-cols-[1fr_220px] md:items-start">
+  <div>
+    <h1 class="text-3xl font-bold tracking-tight md:text-4xl">About</h1>
+    {% if profile.bio %}<div class="prose-site mt-6 max-w-prose text-lg">{{ profile.bio|markdownify }}</div>{% endif %}
+  </div>
+  {% if profile.photo %}<img src="{{ profile.photo.url }}" alt="{{ profile.full_name }}" width="220" height="220" class="rounded-lg border border-zinc-200 dark:border-zinc-800">{% endif %}
+</section>
+
+{% if experiences %}<section class="border-t border-zinc-200 py-16 dark:border-zinc-800" aria-labelledby="exp-title">
+  <h2 id="exp-title" class="section-title">Experience</h2>
+  <ol class="space-y-10">{% for e in experiences %}
+    <li class="grid gap-2 md:grid-cols-[180px_1fr] md:gap-8">
+      <p class="text-sm text-zinc-500">{{ e.start_date|date:"M Y" }} – {% if e.end_date %}{{ e.end_date|date:"M Y" }}{% else %}Present{% endif %}</p>
+      <div><h3 class="font-semibold">{{ e.role }}</h3><p class="text-zinc-600 dark:text-zinc-400">{{ e.organisation }}{% if e.location %} · {{ e.location }}{% endif %}</p>
+        {% if e.bullet_list %}<ul class="mt-3 list-disc space-y-1 pl-5 text-zinc-700 dark:text-zinc-300">{% for b in e.bullet_list %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}</div>
+    </li>{% endfor %}</ol>
+</section>{% endif %}
+
+<section class="grid gap-12 border-t border-zinc-200 py-16 md:grid-cols-3 dark:border-zinc-800">
+  {% if education %}<div><h2 class="section-title">Education</h2><ul class="space-y-6">{% for ed in education %}<li><p class="font-semibold">{{ ed.degree }}</p><p class="text-sm text-zinc-600 dark:text-zinc-400">{{ ed.school }} · {{ ed.start_year }}{% if ed.end_year %}–{{ ed.end_year }}{% endif %}</p>{% if ed.note %}<p class="mt-1 text-sm text-zinc-500">{{ ed.note }}</p>{% endif %}</li>{% endfor %}</ul></div>{% endif %}
+  {% if certifications %}<div><h2 class="section-title">Certifications</h2><ul class="space-y-4">{% for c in certifications %}<li><p class="font-medium">{% if c.url %}<a href="{{ c.url }}" target="_blank" rel="noopener noreferrer" class="hover:text-accent">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</p><p class="text-sm text-zinc-500">{{ c.issuer }} · {{ c.year }}</p></li>{% endfor %}</ul></div>{% endif %}
+  {% if languages %}<div><h2 class="section-title">Languages</h2><ul class="space-y-4">{% for l in languages %}<li><p class="font-medium">{{ l.name }}</p><p class="text-sm text-zinc-500">{{ l.level }}</p></li>{% endfor %}</ul></div>{% endif %}
+</section>
+
+{% if skill_groups %}<section class="border-t border-zinc-200 py-16 dark:border-zinc-800"><h2 class="section-title">Skills</h2><div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">{% for g in skill_groups %}<div><h3 class="font-semibold">{{ g.title }}</h3><p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">{{ g.item_list|join:" · " }}</p></div>{% endfor %}</div></section>{% endif %}
+
+{% include "partials/ai_content.html" %}
+{% include "partials/contact.html" %}
+{% endblock %}

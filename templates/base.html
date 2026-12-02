@@ -1,0 +1,53 @@
+{% load static portfolio_tags %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% with name=profile.full_name|default:"Alper Sancılı" %}
+<title>{% block title %}{{ name }} · {{ profile.headline|default:"Portfolio" }}{% endblock %}</title>
+<meta name="description" content="{% block description %}{% if profile %}{{ profile.meta_description|default:profile.tagline }}{% endif %}{% endblock %}">
+<link rel="canonical" href="{{ canonical_url }}">
+<meta property="og:type" content="{% block og_type %}website{% endblock %}">
+<meta property="og:site_name" content="{{ name }}">
+<meta property="og:title" content="{% block og_title %}{{ name }}{% endblock %}">
+<meta property="og:description" content="{% block og_description %}{% if profile %}{{ profile.meta_description|default:profile.tagline }}{% endif %}{% endblock %}">
+<meta property="og:url" content="{{ canonical_url }}">
+{% block og_image %}{% if profile.photo %}<meta property="og:image" content="{{ profile.photo.url }}">{% endif %}{% endblock %}
+<meta name="twitter:card" content="summary_large_image">
+{% endwith %}
+<link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+<link rel="preload" href="{% static 'fonts/InterVariable.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{% static 'css/site.css' %}">
+<script src="{% static 'js/theme-init.js' %}"></script>
+<script src="{% static 'js/site.js' %}" defer></script>
+{% if profile %}<script type="application/ld+json">{{ person_ld|default:"" }}</script>{% endif %}
+</head>
+<body class="bg-white text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">Skip to content</a>
+<header class="sticky top-0 z-40 border-b border-zinc-200 bg-white/90 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/90">
+  <nav class="container-site flex h-16 items-center justify-between" aria-label="Main">
+    <a href="{% url 'portfolio:home' %}" class="font-semibold">{{ profile.full_name|default:"Alper Sancılı" }}</a>
+    <div class="flex items-center gap-2">
+      <ul id="nav-links" class="hidden items-center gap-6 text-sm md:flex">
+        <li><a href="{% url 'portfolio:home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}nav-active{% endif %}">Home</a></li>
+        <li><a href="{% url 'portfolio:projects' %}" class="nav-link {% if 'project' in request.resolver_match.url_name %}nav-active{% endif %}">Projects</a></li>
+        <li><a href="{% url 'portfolio:about' %}" class="nav-link {% if request.resolver_match.url_name == 'about' %}nav-active{% endif %}">About</a></li>
+        {% if profile.cv_file %}<li><a href="{{ profile.cv_file.url }}" target="_blank" rel="noopener" class="btn btn-primary !py-1.5">CV</a></li>{% endif %}
+      </ul>
+      <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode">{% icon "moon" "h-5 w-5 dark:hidden" %}{% icon "sun" "hidden h-5 w-5 dark:block" %}</button>
+      <button type="button" id="menu-toggle" class="icon-btn md:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">{% icon "menu" %}</button>
+    </div>
+  </nav>
+</header>
+<main id="main" class="container-site">{% block content %}{% endblock %}</main>
+<footer class="mt-8 border-t border-zinc-200 py-10 text-sm text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+  <div class="container-site flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+    <p>© {% now "Y" %} {{ profile.full_name|default:"Alper Sancılı" }}</p>
+    <div class="flex flex-wrap items-center gap-6">
+      {% if personal_links %}{% include "partials/social_icons.html" with links=personal_links %}{% endif %}
+      {% if ai_links %}<div class="flex items-center gap-3"><span class="text-xs uppercase tracking-wider">AI content</span>{% include "partials/social_icons.html" with links=ai_links %}</div>{% endif %}
+    </div>
+  </div>
+</footer>
+</body>
+</html>

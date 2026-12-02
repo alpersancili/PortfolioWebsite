@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Projects · {{ profile.full_name|default:"Alper Sancılı" }}{% endblock %}
+{% block content %}
+<section class="py-16">
+  <h1 class="text-3xl font-bold tracking-tight md:text-4xl">Projects</h1>
+  <nav class="mt-8 flex flex-wrap gap-2" aria-label="Filter by category">
+    <a href="{% url 'portfolio:projects' %}" class="chip {% if not active and not bad_filter %}chip-active{% endif %}">All</a>
+    {% for c in categories %}<a href="?category={{ c.slug }}" class="chip {% if active == c %}chip-active{% endif %}" {% if active == c %}aria-current="page"{% endif %}>{{ c.name }}</a>{% endfor %}
+  </nav>
+  {% if projects %}<div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{% for project in projects %}{% include "partials/project_card.html" %}{% endfor %}</div>
+  {% else %}<div class="mt-10 rounded-lg border border-dashed border-zinc-300 p-12 text-center dark:border-zinc-700"><p class="text-lg font-medium">Projects coming soon</p><p class="mt-2 text-sm text-zinc-500">{% if active %}{{ active.name }} projects are on the way.{% else %}Nothing here yet.{% endif %}</p></div>{% endif %}
+</section>
+{% endblock %}

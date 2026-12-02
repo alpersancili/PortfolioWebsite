@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% load portfolio_tags %}
+{% block content %}
+<section class="py-20 md:py-28">
+  <h1 class="text-4xl font-bold tracking-tight md:text-5xl">{{ profile.full_name|default:"Alper Sancılı" }}</h1>
+  {% if profile.headline %}<p class="mt-3 text-xl text-zinc-600 dark:text-zinc-400">{{ profile.headline }}</p>{% endif %}
+  {% if profile.tagline %}<p class="mt-6 max-w-prose text-lg">{{ profile.tagline }}</p>{% endif %}
+  {% if profile.short_intro %}<p class="mt-4 max-w-prose text-zinc-600 dark:text-zinc-400">{{ profile.short_intro }}</p>{% endif %}
+  {% if profile.location %}<p class="mt-4 text-sm text-zinc-500">{{ profile.location }}</p>{% endif %}
+  <div class="mt-8 flex flex-wrap gap-3">
+    <a href="{% url 'portfolio:projects' %}" class="btn btn-primary">View projects {% icon "arrow-right" "h-4 w-4" %}</a>
+    {% if profile.cv_file %}<a href="{{ profile.cv_file.url }}" target="_blank" rel="noopener" class="btn">{% icon "download" "h-4 w-4" %}Download CV</a>{% endif %}
+  </div>
+</section>
+
+{% if categories %}<section class="pb-16" aria-labelledby="build-title">
+  <h2 id="build-title" class="section-title">What I build</h2>
+  <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">{% for c in categories %}
+    <li><a href="{% url 'portfolio:projects' %}?category={{ c.slug }}" class="flex h-full flex-col items-start gap-3 rounded-lg border border-zinc-200 p-4 text-sm font-medium hover:border-accent hover:text-accent dark:border-zinc-800 dark:hover:border-blue-400 dark:hover:text-blue-300">{% icon c.slug "h-5 w-5" %}{{ c.name }}</a></li>
+  {% endfor %}</ul>
+</section>{% endif %}
+
+<section class="border-t border-zinc-200 py-16 dark:border-zinc-800" aria-labelledby="featured-title">
+  <div class="flex items-baseline justify-between"><h2 id="featured-title" class="section-title">Featured projects</h2><a href="{% url 'portfolio:projects' %}" class="text-sm text-accent hover:underline dark:text-blue-300">All projects →</a></div>
+  {% if featured %}<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{% for project in featured %}{% include "partials/project_card.html" %}{% endfor %}</div>
+  {% else %}<p class="text-zinc-500">Projects coming soon.</p>{% endif %}
+</section>
+
+{% if skill_groups %}<section class="border-t border-zinc-200 py-16 dark:border-zinc-800" aria-labelledby="skills-title">
+  <h2 id="skills-title" class="section-title">What I work with</h2>
+  <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">{% for g in skill_groups %}
+    <div><h3 class="font-semibold">{{ g.title }}</h3><p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">{{ g.item_list|join:" · " }}</p></div>
+  {% endfor %}</div>
+</section>{% endif %}
+
+{% include "partials/ai_content.html" %}
+{% include "partials/contact.html" %}
+{% endblock %}

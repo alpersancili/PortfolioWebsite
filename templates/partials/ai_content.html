@@ -1,0 +1,13 @@
+{% load portfolio_tags %}{% if profile.show_ai_content %}
+<section class="border-t border-zinc-200 py-16 dark:border-zinc-800" aria-labelledby="ai-title">
+  <h2 id="ai-title" class="section-title">{{ profile.ai_content_title }}</h2>
+  <div class="grid gap-8 md:grid-cols-2 md:items-center">
+    <div>
+      <p class="max-w-prose text-zinc-700 dark:text-zinc-300">{{ profile.ai_content_description }}</p>
+      {% if ai_links %}<div class="mt-6 flex flex-wrap gap-3">{% for link in ai_links %}
+        <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer me" class="btn">{% icon link.platform "h-4 w-4" %}<span>{% if link.platform == "youtube" %}Subscribe{% else %}Follow{% endif %}{% if link.handle %} {{ link.handle }}{% else %} on {{ link.get_platform_display }}{% endif %}</span></a>
+      {% endfor %}</div>{% endif %}
+    </div>
+    {% if profile.ai_video_embed %}<div class="aspect-video overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-800"><iframe src="{{ profile.ai_video_embed }}" title="Featured video" loading="lazy" class="h-full w-full" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>{% endif %}
+  </div>
+</section>{% endif %}

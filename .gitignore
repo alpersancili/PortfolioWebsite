@@ -1,0 +1,11 @@
+.env
+media/
+db.sqlite3
+__pycache__/
+staticfiles/
+.venv/
+node_modules/
+.idea/
+.pytest_cache/
+.ruff_cache/
+.vercel

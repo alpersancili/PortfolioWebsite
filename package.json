@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i static/css/input.css -o static/css/site.css --minify",
+    "watch:css": "tailwindcss -i static/css/input.css -o static/css/site.css --watch"
+  },
+  "devDependencies": { "tailwindcss": "^3.4.17" }
+}

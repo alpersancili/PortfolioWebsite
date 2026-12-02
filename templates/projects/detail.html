@@ -1,0 +1,58 @@
+{% extends "base.html" %}{% load portfolio_tags %}
+{% block title %}{{ project.title }} · {{ profile.full_name|default:"Alper Sancılı" }}{% endblock %}
+{% block description %}{{ project.summary }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_title %}{{ project.title }}{% endblock %}
+{% block og_description %}{{ project.summary }}{% endblock %}
+{% block og_image %}{% if project.cover_image %}<meta property="og:image" content="{{ project.cover_image.url }}">{% endif %}{% endblock %}
+{% block content %}
+<article class="py-16">
+  <a href="{% url 'portfolio:projects' %}" class="inline-flex items-center gap-1 text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">{% icon "arrow-left" "h-4 w-4" %} All projects</a>
+  <h1 class="mt-6 text-3xl font-bold tracking-tight md:text-4xl">{{ project.title }}</h1>
+  <p class="mt-3 max-w-prose text-lg text-zinc-600 dark:text-zinc-400">{{ project.summary }}</p>
+  <div class="mt-5 flex flex-wrap items-center gap-2 text-sm">
+    <time datetime="{{ project.date|date:'Y-m' }}" class="text-zinc-500">{{ project.date|date:"M Y" }}</time>
+    {% for c in project.categories.all %}<a href="{% url 'portfolio:projects' %}?category={{ c.slug }}" class="rounded bg-blue-50 px-2 py-0.5 text-xs font-medium text-accent dark:bg-blue-950/50 dark:text-blue-300">{{ c.name }}</a>{% endfor %}
+    {% for t in project.tools.all %}<span class="rounded-full border border-zinc-200 px-2 py-0.5 text-xs text-zinc-500 dark:border-zinc-700">{{ t.name }}</span>{% endfor %}
+  </div>
+  {% if project.live_url or project.github_url or project.app_store_url or project.play_store_url %}<div class="mt-6 flex flex-wrap gap-3">
+    {% if project.live_url %}<a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">{% icon "external" "h-4 w-4" %}Live demo</a>{% endif %}
+    {% if project.github_url %}<a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="btn">{% icon "github" "h-4 w-4" %}GitHub</a>{% endif %}
+    {% if project.app_store_url %}<a href="{{ project.app_store_url }}" target="_blank" rel="noopener noreferrer" class="btn">{% icon "mobile-app" "h-4 w-4" %}App Store</a>{% endif %}
+    {% if project.play_store_url %}<a href="{{ project.play_store_url }}" target="_blank" rel="noopener noreferrer" class="btn">{% icon "mobile-app" "h-4 w-4" %}Google Play</a>{% endif %}
+  </div>{% endif %}
+
+  {% if project.cover_image %}<img src="{{ project.cover_image.url }}" alt="{{ project.title }}" width="1100" height="620" class="mt-10 w-full rounded-lg border border-zinc-200 dark:border-zinc-800">{% endif %}
+
+  <div class="prose-site mt-10 max-w-prose">
+    {% if project.overview %}<h2>Overview</h2>{{ project.overview|markdownify }}{% endif %}
+    {% if project.problem %}<h2>Problem</h2>{{ project.problem|markdownify }}{% endif %}
+    {% if project.approach %}<h2>Approach</h2>{{ project.approach|markdownify }}{% endif %}
+    {% if project.results %}<h2>Results / impact</h2>{{ project.results|markdownify }}{% endif %}
+  </div>
+
+  {% if project.powerbi_embed_url %}<section class="mt-12"><h2 class="section-title">Dashboard</h2><div class="aspect-video overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-800"><iframe src="{{ project.powerbi_embed_url }}" title="{{ project.title }} Power BI report" loading="lazy" class="h-full w-full" allowfullscreen></iframe></div></section>{% endif %}
+  {% if project.video_embed %}<section class="mt-12"><h2 class="section-title">Video</h2><div class="aspect-video overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-800"><iframe src="{{ project.video_embed }}" title="{{ project.title }} video" loading="lazy" class="h-full w-full" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></section>{% endif %}
+
+  {% with images=project.images.all %}{% if images %}<section class="mt-12"><h2 class="section-title">Screenshots</h2>
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-gallery>{% for img in images %}
+      <li><figure><button type="button" class="block w-full overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-800" data-full="{{ img.image.url }}" data-caption="{{ img.caption }}" aria-label="Enlarge {{ img.caption|default:project.title }}"><img src="{{ img.image.url }}" alt="{{ img.caption|default:project.title }}" loading="lazy" width="480" height="300" class="aspect-[16/10] w-full object-cover"></button>{% if img.caption %}<figcaption class="mt-2 text-sm text-zinc-500">{{ img.caption }}</figcaption>{% endif %}</figure></li>
+    {% endfor %}</ul></section>{% endif %}{% endwith %}
+
+  {% with files=project.files.all %}{% if files %}<section class="mt-12"><h2 class="section-title">Downloads</h2>
+    <ul class="divide-y divide-zinc-200 rounded-lg border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">{% for f in files %}
+      <li><a href="{{ f.href }}" target="_blank" rel="noopener" class="flex items-center justify-between gap-4 p-4 hover:bg-zinc-50 dark:hover:bg-zinc-900"><span class="flex items-center gap-3">{% icon "download" "h-4 w-4 text-zinc-400" %}{{ f.label }}</span><span class="text-xs text-zinc-500">{{ f.extension }}{% if f.size %} · {{ f.size|size }}{% endif %}</span></a></li>
+    {% endfor %}</ul></section>{% endif %}{% endwith %}
+
+  <nav class="mt-16 flex justify-between gap-4 border-t border-zinc-200 pt-8 text-sm dark:border-zinc-800" aria-label="More projects">
+    {% if prev %}<a href="{% url 'portfolio:project_detail' prev.0 %}" class="hover:text-accent dark:hover:text-blue-300">← {{ prev.1 }}</a>{% else %}<span></span>{% endif %}
+    {% if next %}<a href="{% url 'portfolio:project_detail' next.0 %}" class="text-right hover:text-accent dark:hover:text-blue-300">{{ next.1 }} →</a>{% endif %}
+  </nav>
+</article>
+<div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button type="button" data-lb="close" class="absolute right-4 top-4 rounded px-3 py-1 text-2xl text-white" aria-label="Close">×</button>
+  <button type="button" data-lb="prev" class="absolute left-2 rounded px-3 py-2 text-3xl text-white" aria-label="Previous image">‹</button>
+  <figure class="max-h-full max-w-5xl text-center"><img alt="" class="max-h-[80vh] w-auto rounded"><figcaption class="mt-3 text-sm text-zinc-300"></figcaption></figure>
+  <button type="button" data-lb="next" class="absolute right-2 rounded px-3 py-2 text-3xl text-white" aria-label="Next image">›</button>
+</div>
+{% endblock %}

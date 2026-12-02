@@ -1,0 +1,12 @@
+{% load portfolio_tags %}{% if profile %}
+<section id="contact" class="border-t border-zinc-200 py-16 dark:border-zinc-800" aria-labelledby="contact-title">
+  <h2 id="contact-title" class="section-title">Contact</h2>
+  <p class="max-w-prose text-xl">Open to roles in planning, operations and data. Get in touch.</p>
+  <div class="mt-6 flex flex-wrap gap-3">
+    {% if profile.email %}<a href="mailto:{{ profile.email }}" class="btn btn-primary">{% icon "mail" "h-4 w-4" %}<span>{{ profile.email }}</span></a>{% endif %}
+    {% if profile.phone %}<a href="tel:+{{ profile.phone_digits }}" class="btn">{% icon "phone" "h-4 w-4" %}<span>{{ profile.phone }}</span></a>
+    {% if profile.show_whatsapp %}<a href="https://wa.me/{{ profile.phone_digits }}" target="_blank" rel="noopener noreferrer" class="btn">{% icon "whatsapp" "h-4 w-4" %}<span>WhatsApp</span></a>{% endif %}{% endif %}
+    {% if profile.cv_file %}<a href="{{ profile.cv_file.url }}" target="_blank" rel="noopener" class="btn">{% icon "download" "h-4 w-4" %}<span>Download CV</span></a>{% endif %}
+  </div>
+  {% if personal_links %}<div class="mt-6">{% include "partials/social_icons.html" with links=personal_links %}</div>{% endif %}
+</section>{% endif %}

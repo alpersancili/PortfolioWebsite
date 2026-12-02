@@ -1,0 +1,163 @@
+"""Idempotent seed: safe to run any number of times. Updates seeded rows, never duplicates them."""
+
+from datetime import date
+
+from django.core.management.base import BaseCommand
+from django.db import transaction
+from django.utils.text import slugify
+
+from portfolio import models as m
+
+PROFILE = {
+    "full_name": "Alper Sancılı",
+    "headline": "Industrial Engineer · Planning, Data & Operations",
+    "tagline": "I build AI-powered solutions — websites, mobile apps, Excel models, Power BI dashboards, "
+               "SQL analyses, automations and data science projects.",
+    "short_intro": "Industrial engineer who turns data into decisions. I combine engineering thinking with AI tools "
+                   "to deliver end-to-end projects: from Excel and SQL analysis and Power BI dashboards to AI "
+                   "automations, data science models, and live web and mobile apps.",
+    "bio": "Industrial Engineering graduate (B.Sc. 2024) with a year as an Engineering Lieutenant in the Turkish "
+           "Naval Forces, planning support operations across supply, maintenance and logistics and keeping "
+           "inventory audit-ready. Trained in production planning, operations research, simulation and cost "
+           "analysis, and works in Excel, Python and SQL. Has built three live web products and a timed trivia "
+           "game end to end, and trained reinforcement-learning agents during an Erasmus+ research internship "
+           "in Italy.",
+    "email": "alpervssn@gmail.com",
+    "phone": "+90 542 795 33 57",
+    "location": "Antalya, Türkiye · Open to relocation",
+    "meta_description": "Alper Sancılı — Industrial Engineer. Websites, mobile apps, Excel, Power BI, SQL, "
+                        "AI automation and data science projects.",
+    "ai_content_title": "AI content creation",
+    "ai_content_description": "Alongside my engineering work, I run an AI content account where I create and "
+                              "publish AI-generated videos using automated workflows.",
+}
+
+# (group, platform, url). Rows whose URL is still "TODO" are skipped.
+SOCIAL = [
+    ("personal", "linkedin", "https://www.linkedin.com/in/alpersancili"),
+    ("personal", "github", "https://github.com/alpersancili"),
+    ("personal", "instagram", "TODO"),
+    ("ai_content", "instagram", "TODO"),
+    ("ai_content", "youtube", "TODO"),
+]
+
+CATEGORIES = ["Excel", "SQL", "Power BI", "AI Automation", "Website", "Mobile App", "Data & ML"]
+
+EXPERIENCE = [
+    ("Engineering Lieutenant, Support Services", "Turkish Naval Forces Command", "Türkiye",
+     date(2025, 8, 1), date(2026, 8, 1),
+     ["Planned and scheduled support operations across supply, maintenance and logistics needs",
+      "Managed inventory and stock control, keeping materials accurate and audit-ready",
+      "Led teams to organise unit activities and events on schedule"]),
+    ("Reinforcement Learning Intern (Erasmus+)", "UNIMORE", "Modena, Italy", date(2024, 9, 1), date(2025, 3, 1),
+     ["Developed, trained and evaluated reinforcement learning agents in Python for sequential decision-making",
+      "Designed experiments, tuned hyperparameters and presented results to the research group"]),
+    ("Logistics Intern", "Uzer Makina", "Türkiye", date(2023, 7, 1), date(2023, 8, 1),
+     ["Coordinated international shipments with suppliers, customers and freight forwarders"]),
+]
+
+EDUCATION = [
+    ("B.Sc. Industrial Engineering", "Balıkesir University", "2019", "2024",
+     "Thesis: computer-vision software that detects surface defects in metal products. Relevant coursework: "
+     "Operations Research, System Simulation, Production Planning, Cost Analysis."),
+    ("Erasmus+ Exchange, Management", "EKA University of Applied Sciences, Riga", "Feb 2023", "Jul 2023", ""),
+]
+
+CERTS = [
+    ("Deep Learning with Keras", "BTK Akademi", 2025),
+    ("Prompt Engineering", "Udemy", 2025),
+    ("Machine Learning with Python", "BTK Akademi", 2024),
+    ("LangChain, RAG, LLM", "Udemy", 2024),
+]
+
+LANGUAGES = [("Turkish", "Native"), ("English", "B2, professional working"), ("German", "A1, learning")]
+
+SKILLS = [
+    ("Data analysis", "Excel, Python (pandas, NumPy, scikit-learn), SQL, Matplotlib, Seaborn"),
+    ("Operations", "Inventory and production planning, Process improvement, Cost analysis"),
+    ("Methods", "Forecasting, Regression, Clustering, Optimisation, Simulation, Reinforcement learning"),
+    ("Product building", "Django, DRF, PostgreSQL, Vue 3, HTML/CSS/JS, Docker, Git, Claude Code"),
+]
+
+PROJECTS = [
+    {"title": "RapidQuiz — timed trivia game", "slug": "rapidquiz", "date": date(2026, 1, 1), "featured": True,
+     "summary": "Timed trivia game with server-side scoring, 5 categories and an all-time leaderboard.",
+     "categories": ["Website"], "tools": ["Django REST Framework", "Vue 3", "PostgreSQL", "Docker"],
+     "overview": "- Designed the game loop: 5-second questions, 5 categories, each round draws 20 questions at random "
+                 "from a 25-question pool, plus an all-time leaderboard.\n"
+                 "- Timing is measured and scores are computed on the server so results cannot be faked; rate "
+                 "limiting, automated tests and API docs.\n- A mobile version is planned."},
+    {"title": "Peakform — fitness platform", "slug": "peakform", "date": date(2026, 1, 1), "featured": True,
+     "summary": "Gamified fitness platform with AI food logging and an AI coach. Live, 305 automated tests.",
+     "categories": ["Website", "AI Automation"], "tools": ["Django", "PostgreSQL", "AI integration"],
+     "github": "https://github.com/alpersancili/Peakform",
+     "overview": "- Built solo end to end, with XP levels, streaks, badges and skill-progression trees to keep users "
+                 "coming back.\n- AI food logging and an AI coach grounded in each user's data; 305 automated tests."},
+    {"title": "Undecided — social polling web app", "slug": "undecided", "date": date(2026, 1, 1), "featured": True,
+     "summary": "Live polling app with guest and member voting, reactions, EN/TR interface and PWA install.",
+     "categories": ["Website"], "tools": ["Django", "PostgreSQL", "Vercel"],
+     "overview": "- Live-updating results, guest and member voting, reactions and comments, EN/TR interface, "
+                 "installable as a PWA."},
+    {"title": "Flappy Bird reinforcement learning agent", "slug": "flappy-bird-rl-agent", "date": date(2025, 1, 1),
+     "summary": "Deep Q-Learning agent (Double and Dueling DQN) trained to play Flappy Bird.",
+     "categories": ["Data & ML"], "tools": ["PyTorch", "Gymnasium"],
+     "github": "https://github.com/alpersancili/Deep-Q-Learning-Agents-with-PyTorch-Gymnasium",
+     "overview": "- Trained a Deep Q-Learning agent (Double and Dueling DQN, experience replay) and tracked rewards "
+                 "and exploration in real time."},
+    {"title": "Metal surface defect detection (B.Sc. thesis)", "slug": "metal-surface-defect-detection",
+     "date": date(2024, 6, 1),
+     "summary": "Computer-vision software that detects surface defects in metal products.",
+     "categories": ["Data & ML"], "tools": ["Python", "Computer vision"],
+     "overview": "Computer-vision software that detects surface defects in metal products."},
+]
+
+
+class Command(BaseCommand):
+    help = "Create or update the portfolio's starting content. Safe to run more than once."
+
+    @transaction.atomic
+    def handle(self, *args, **opts):
+        profile = m.SiteProfile.load()
+        if profile is None:
+            profile = m.SiteProfile(**PROFILE)
+            profile.save()
+            self.stdout.write("Created site profile")
+        else:
+            self.stdout.write("Site profile exists — left unchanged (edit it in the admin)")
+
+        for order, (group, platform, url) in enumerate(SOCIAL):
+            if url == "TODO":
+                self.stdout.write(self.style.WARNING(f"Skipped {group}/{platform}: URL not set yet (add it in admin)"))
+                continue
+            m.SocialLink.objects.update_or_create(
+                profile=profile, group=group, platform=platform, defaults={"url": url, "order": order})
+
+        cats = {}
+        for order, name in enumerate(CATEGORIES):
+            cats[name], _ = m.Category.objects.update_or_create(
+                slug=slugify(name), defaults={"name": name, "order": order})
+
+        for order, (role, org, loc, start, end, bullets) in enumerate(EXPERIENCE):
+            m.Experience.objects.update_or_create(role=role, organisation=org, defaults={
+                "location": loc, "start_date": start, "end_date": end, "bullets": "\n".join(bullets), "order": order})
+        for order, (degree, school, sy, ey, note) in enumerate(EDUCATION):
+            m.Education.objects.update_or_create(degree=degree, school=school, defaults={
+                "start_year": sy, "end_year": ey, "note": note, "order": order})
+        for order, (name, issuer, year) in enumerate(CERTS):
+            m.Certification.objects.update_or_create(name=name, defaults={"issuer": issuer, "year": year, "order": order})
+        for order, (name, level) in enumerate(LANGUAGES):
+            m.Language.objects.update_or_create(name=name, defaults={"level": level, "order": order})
+        for order, (title, items) in enumerate(SKILLS):
+            m.SkillGroup.objects.update_or_create(title=title, defaults={"items": items, "order": order})
+
+        for order, p in enumerate(PROJECTS):
+            project, created = m.Project.objects.get_or_create(slug=p["slug"], defaults={
+                "title": p["title"], "summary": p["summary"], "overview": p["overview"], "date": p["date"],
+                "github_url": p.get("github", ""), "is_featured": p.get("featured", False),
+                "is_published": True, "order": order})
+            if created:  # never overwrite edits Alper made in the admin
+                project.categories.set([cats[c] for c in p["categories"]])
+                tools = [m.Tool.objects.get_or_create(slug=slugify(t), defaults={"name": t})[0] for t in p["tools"]]
+                project.tools.set(tools)
+
+        self.stdout.write(self.style.SUCCESS("Seed complete."))
