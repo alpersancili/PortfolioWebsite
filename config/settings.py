@@ -112,7 +112,8 @@ if os.environ.get("SUPABASE_S3_ACCESS_KEY_ID"):
                 "default_acl": None,
                 "querystring_auth": False,
                 "file_overwrite": False,
-                "custom_domain": None,
+                # Public URLs: "<project>.supabase.co/storage/v1/object/public/<bucket>" (no scheme, no trailing slash)
+                "custom_domain": os.environ.get("SUPABASE_PUBLIC_MEDIA_URL", "").split("://", 1)[-1].rstrip("/") or None,
             },
         },
         "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
