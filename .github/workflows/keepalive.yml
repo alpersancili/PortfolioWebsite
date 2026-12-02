@@ -1,4 +1,4 @@
-# Free Supabase projects pause after ~1 week without activity.
+# Free Supabase/Neon projects sleep without activity.
 # This pings the site once a day so the database stays awake.
 # Set the repository variable SITE_URL (Settings → Secrets and variables → Actions → Variables).
 name: keepalive

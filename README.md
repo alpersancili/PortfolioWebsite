@@ -1,6 +1,6 @@
 # Alper Sancılı — Portfolio
 
-Django 5 portfolio site. Content is managed in the Django admin. It is hosted for free on **Vercel**, with the database and file storage on **Supabase**. Full spec: [docs/PORTFOLIO_SPEC.md](docs/PORTFOLIO_SPEC.md).
+Django 5 portfolio site. Content is managed in the Django admin. It is hosted for free on **Vercel**, with the database on **Neon** and file storage in a **Supabase** bucket (`portfolio-media` in the `kararsizim` project). Full spec: [docs/PORTFOLIO_SPEC.md](docs/PORTFOLIO_SPEC.md).
 
 ## Local development
 
@@ -33,15 +33,17 @@ ruff check .
 ### 1. GitHub
 Push this folder to a new GitHub repo, for example `portfolio-site`.
 
-### 2. Supabase (database + file storage)
-1. Create a project at supabase.com (free tier) and save the database password.
-2. **Connect → Connection string → Transaction pooler** (port **6543**). Copy it into `DATABASE_URL` and put in your password.
-3. **Storage → New bucket**: name it `portfolio-media` and tick **Public**.
-4. **Storage → Settings → S3 connection**: note the **Endpoint** and **Region**, then **New access key** to get an Access key ID and Secret.
-5. Your public media URL is `https://<project-ref>.supabase.co/storage/v1/object/public/portfolio-media/`.
+### 2. Neon (database)
+1. Sign up at neon.tech (free plan) and create a project, for example `portfolio`, in region **AWS Europe Central (Frankfurt)**.
+2. On the dashboard, click **Connect**, turn on **Connection pooling**, and copy the connection string. It contains `-pooler` and ends with `?sslmode=require`. That is your `DATABASE_URL`.
+
+### 2b. Supabase Storage (files)
+1. The public bucket `portfolio-media` already exists in the `kararsizim` project.
+2. **Project Settings → Storage → S3 Connection**: note the **Endpoint** and **Region**, then **New access key** to get an Access key ID and Secret.
+3. The public media URL is `https://onyrhbidiwjspsvkomnk.supabase.co/storage/v1/object/public/portfolio-media/`.
 
 ### 3. Create the database tables (from your computer)
-Put the Supabase values in your local `.env` (`DATABASE_URL` plus the `SUPABASE_*` keys), then run:
+Put the Neon `DATABASE_URL` and the `SUPABASE_*` keys in your local `.env`, then run:
 
 ```bash
 python manage.py migrate
@@ -57,8 +59,8 @@ Then set `DATABASE_URL` back to empty if you want to keep developing on SQLite.
    Generate a key with: `python -c "import secrets; print(secrets.token_urlsafe(50))"`
 3. Deploy. The site is live at `https://<project>.vercel.app`, and the admin is at `https://<project>.vercel.app/<ADMIN_URL>`.
 
-### 5. Keep Supabase awake
-Free Supabase projects pause after about a week without traffic. In the GitHub repo, go to **Settings → Secrets and variables → Actions → Variables** and add `SITE_URL` = your Vercel URL. The `keepalive` workflow then pings the site every day.
+### 5. Keep the free services awake
+Free Supabase projects pause after about a week without traffic (Neon wakes up by itself, just slowly on the first request). In the GitHub repo, go to **Settings → Secrets and variables → Actions → Variables** and add `SITE_URL` = your Vercel URL. The `keepalive` workflow then pings the site every day.
 
 ## How to add a project
 1. Admin → **Projects → Add project**.
@@ -76,7 +78,7 @@ Profile text, social links, the CV and your photo are under **Site profile**. Ex
 Vercel rejects uploads larger than **4.5 MB**, so the admin limits images to 4 MB.
 
 - **Compress screenshots to WebP** first: use [squoosh.app](https://squoosh.app) (WebP, quality ~75, width ~1600px), or `cwebp -q 75 in.png -o out.webp`.
-- **Large files** (big Excel workbooks, PDFs, videos): upload them in **Supabase → Storage → portfolio-media**, click the file, **Get URL**, and paste that link into the download's **External url** field instead of uploading it.
+- **Large files** (big Excel workbooks, PDFs, videos): upload them in **Supabase → kararsizim → Storage → portfolio-media**, click the file, **Get URL**, and paste that link into the download's **External url** field instead of uploading it.
 
 ## Custom domain later
 Vercel → Project → **Settings → Domains → Add** your domain and follow the DNS instructions. Then add the domain to the `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS` environment variables (for example `alpersancili.com` and `https://alpersancili.com`) and redeploy.
