@@ -52,6 +52,10 @@ def test_powerbi_url_validation():
     ("instagram", "https://youtube.com/@alper", False),
     ("youtube", "https://youtu.be/x", True),
     ("linkedin", "https://evil-linkedin.com/in/x", False),
+    ("upwork", "https://www.upwork.com/freelancers/~0166dc8cb18e909036", True),
+    ("upwork", "https://upwork.evil.com/x", False),
+    ("bionluk", "https://bionluk.com/alpersancili", True),
+    ("bionluk", "https://notbionluk.com/x", False),
     ("website", "https://alper.dev", True),
     ("website", "http://alper.dev", False),
 ])

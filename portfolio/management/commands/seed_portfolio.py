@@ -38,6 +38,8 @@ SOCIAL = [
     ("personal", "github", "https://github.com/alpersancili"),
     ("personal", "instagram", "https://www.instagram.com/alpersancili/"),
     ("personal", "youtube", "https://www.youtube.com/@alpersancili"),
+    ("personal", "upwork", "https://www.upwork.com/freelancers/~0166dc8cb18e909036"),
+    ("personal", "bionluk", "https://bionluk.com/alpersancili"),
     ("ai_content", "instagram", "https://www.instagram.com/fortysecondwonder/"),
     ("ai_content", "youtube", "https://www.youtube.com/@FortySecondWonder"),
 ]

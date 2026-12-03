@@ -121,6 +121,8 @@ PLATFORM_HOSTS = {
     "facebook": ["facebook.com", "fb.com"],
     "medium": ["medium.com"],
     "kaggle": ["kaggle.com"],
+    "upwork": ["upwork.com"],
+    "bionluk": ["bionluk.com"],
 }
 
 
@@ -128,7 +130,8 @@ class SocialLink(Ordered):
     PLATFORM_CHOICES = [
         ("linkedin", "LinkedIn"), ("github", "GitHub"), ("instagram", "Instagram"), ("youtube", "YouTube"),
         ("x", "X"), ("tiktok", "TikTok"), ("facebook", "Facebook"), ("medium", "Medium"),
-        ("kaggle", "Kaggle"), ("website", "Website"), ("other", "Other"),
+        ("kaggle", "Kaggle"), ("upwork", "Upwork"), ("bionluk", "Bionluk"), ("website", "Website"),
+        ("other", "Other"),
     ]
     GROUP_CHOICES = [("personal", "Personal"), ("ai_content", "AI content")]
 
