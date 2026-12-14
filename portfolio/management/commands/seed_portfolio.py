@@ -163,6 +163,64 @@ PROJECTS = [
                  "- The biggest 20% of invoices bring in 45.1% of revenue.\n"
                  "- The three branches are almost equal: 34.2%, 32.9% and 32.9% of revenue.\n"
                  "- 19:00 is the busiest hour by revenue. Built with Claude Code."},
+    {"title": "Supermarket sales dashboard", "slug": "supermarket-sales-dashboard", "date": date(2026, 12, 14),
+     "summary": "Interactive dashboard of 1,000 invoices, with filters for month, branch and customer type.",
+     "categories": ["Dashboards"], "tools": ["JavaScript", "HTML/CSS"],
+     "github": "https://github.com/alpersancili/supermarket-sales-dashboard",
+     "live": "https://alpersancili.github.io/supermarket-sales-dashboard/",
+     "overview": "- Shows revenue, invoice count, average invoice and rating, all following the filters.\n"
+                 "- Charts for daily revenue, product lines and busy hours, with a table view.\n"
+                 "- Totals are tested against my separate SQL analysis of the same public dataset.\n"
+                 "- Plain JavaScript with no libraries. Built with Claude Code."},
+    {"title": "Inventory calculator", "slug": "inventory-calculator", "date": date(2026, 12, 14),
+     "summary": "Web tool that tells a shop how much to order and when.",
+     "categories": ["Website"], "tools": ["JavaScript", "HTML/CSS"],
+     "github": "https://github.com/alpersancili/inventory-calculator",
+     "live": "https://alpersancili.github.io/inventory-calculator/",
+     "overview": "- Works out the order quantity, safety stock, reorder point and yearly cost.\n"
+                 "- A cost curve shows why the suggested quantity is the cheapest.\n"
+                 "- Assumes steady average demand and a fixed delivery time; the page lists its limits.\n"
+                 "- Has automated tests. Built with Claude Code."},
+    {"title": "Production planner in Excel", "slug": "excel-production-planner", "date": date(2026, 12, 14),
+     "summary": "Excel workbook that compares three ways to staff 12 months of production.",
+     "categories": ["Excel"], "tools": ["Excel", "Python", "openpyxl"],
+     "github": "https://github.com/alpersancili/excel-production-planner",
+     "overview": "- Compares a steady workforce, hiring to follow demand, and your own plan.\n"
+                 "- Adds up wages, hiring and layoffs, stock holding and late units, with charts and warnings.\n"
+                 "- Change the blue input cells and the whole workbook updates.\n"
+                 "- Formulas are checked against a separate Python calculation. Data is made up. Built with Claude Code."},
+    {"title": "Inventory control in SQL", "slug": "inventory-control-sql", "date": date(2026, 12, 14),
+     "summary": "SQLite stock database that blocks impossible sales and answers daily stock questions.",
+     "categories": ["SQL"], "tools": ["SQL", "SQLite"],
+     "github": "https://github.com/alpersancili/inventory-control-sql",
+     "overview": "- Triggers refuse a sale larger than the stock and lock the movement history.\n"
+                 "- Reports: ABC classes, what to reorder, lost sales and fill rate, and stock that does not move.\n"
+                 "- Uses constraints, a view, CTEs and window functions.\n"
+                 "- Data is made up: 12 products over 180 days. Built with Claude Code."},
+    {"title": "Sales forecast with a fair test", "slug": "sales-forecast-backtest", "date": date(2026, 12, 14),
+     "summary": "Three forecasts of quarterly sales, judged only on quarters they had not seen.",
+     "categories": ["Data & ML"], "tools": ["Python", "pandas", "statsmodels"],
+     "github": "https://github.com/alpersancili/sales-forecast-backtest",
+     "overview": "- Tested at 37 points in time, each using only the past, on Adidas quarterly sales.\n"
+                 "- Holt-Winters was off by 5.7% on average, SARIMA by 6.5%, and repeating last year by 8.8%.\n"
+                 "- All three missed 2020 by 32% to 45%: past sales cannot show a pandemic coming.\n"
+                 "- Built with Claude Code."},
+    {"title": "Customer message triage with Claude", "slug": "message-triage-claude", "date": date(2026, 12, 14),
+     "summary": "Sorts customer messages with Claude and drafts replies for a person to review.",
+     "categories": ["AI Automation"], "tools": ["Python", "Claude API"],
+     "github": "https://github.com/alpersancili/message-triage-claude",
+     "overview": "- Finds the topic and order number, and drafts a reply in the customer's language.\n"
+                 "- Refunds and complaints always go to a person. Nothing is sent automatically.\n"
+                 "- If the AI fails or gives an order number that is not in the message, a person takes over.\n"
+                 "- Tested offline with a fake client; not yet scored on the live API. Built with Claude Code."},
+    {"title": "Stock Count for iPhone", "slug": "stock-count-ios", "date": date(2026, 12, 14),
+     "summary": "iPhone app for counting shelves and finding what is missing.",
+     "categories": ["Mobile App"], "tools": ["Swift", "SwiftUI"],
+     "github": "https://github.com/alpersancili/stock-count-ios",
+     "overview": "- Type what you count and see what is missing or extra.\n"
+                 "- Show only the differences, and export the result as CSV.\n"
+                 "- Works offline, with no third-party packages.\n"
+                 "- Runs from Xcode; not in the App Store. Built with Claude Code."},
 ]
 
 
@@ -207,7 +265,8 @@ class Command(BaseCommand):
         for order, p in enumerate(PROJECTS):
             project, created = m.Project.objects.get_or_create(slug=p["slug"], defaults={
                 "title": p["title"], "summary": p["summary"], "overview": p["overview"], "date": p["date"],
-                "github_url": p.get("github", ""), "is_featured": p.get("featured", False),
+                "github_url": p.get("github", ""), "live_url": p.get("live", ""),
+                "is_featured": p.get("featured", False),
                 "is_published": True, "order": order})
             if created:  # never overwrite edits Alper made in the admin
                 project.categories.set([cats[c] for c in p["categories"]])
