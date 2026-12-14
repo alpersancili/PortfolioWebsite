@@ -112,6 +112,16 @@ PROJECTS = [
      "summary": "Computer-vision software that detects surface defects in metal products.",
      "categories": ["Data & ML"], "tools": ["Python", "Computer vision"],
      "overview": "Computer-vision software that detects surface defects in metal products."},
+    {"title": "Excel stock, sales and cost tracker", "slug": "excel-stock-sales-tracker", "date": date(2026, 12, 3),
+     "summary": "Sample Excel workbook for a small business: stock alerts, sales records and a profit summary.",
+     "categories": ["Excel"], "tools": ["Excel", "Python", "openpyxl"],
+     "github": "https://github.com/alpersancili/excel-stock-sales-sample",
+     "overview": "- Products sheet: price, cost and stock inputs, gross margin, and a reorder alert when stock falls "
+                 "below the minimum.\n"
+                 "- Sales sheet: 120 sample sales; category, revenue, cost and profit fill in with INDEX/MATCH.\n"
+                 "- Summary sheet: SUMIFS totals by category and month, gross margin, reorder count and a monthly "
+                 "revenue and profit chart.\n"
+                 "- All data is made up for the sample. The workbook is in Turkish. Built with Claude Code."},
 ]
 
 
