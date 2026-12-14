@@ -153,6 +153,16 @@ PROJECTS = [
      "overview": "- Paste a video link and the app gets the transcript.\n"
                  "- Gemini writes a summary of 50 to 1,000 words, or a full translation.\n"
                  "- Output in Turkish, English, German, Russian or Spanish."},
+    {"title": "Supermarket sales analysis in SQL", "slug": "supermarket-sql-analysis", "date": date(2026, 12, 14),
+     "summary": "Seven business questions answered with SQL on 1,000 supermarket invoices.",
+     "categories": ["SQL"], "tools": ["SQL", "SQLite"],
+     "github": "https://github.com/alpersancili/supermarket-sql-analysis",
+     "overview": "- Loaded a public sample dataset (three branches, January to March 2019) into a small star schema, "
+                 "with data checks.\n"
+                 "- Used joins, CTEs and window functions: RANK, LAG, NTILE and a moving average.\n"
+                 "- The biggest 20% of invoices bring in 45.1% of revenue.\n"
+                 "- The three branches are almost equal: 34.2%, 32.9% and 32.9% of revenue.\n"
+                 "- 19:00 is the busiest hour by revenue. Built with Claude Code."},
 ]
 
 
