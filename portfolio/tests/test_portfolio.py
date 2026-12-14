@@ -157,7 +157,7 @@ def test_seed_is_idempotent():
     call_command("seed_portfolio")
     assert counts == [m.Project.objects.count(), m.Category.objects.count(), m.SocialLink.objects.count(),
                       m.Experience.objects.count(), m.Tool.objects.count()]
-    assert counts[0] == 6 and counts[1] == 7
+    assert counts[0] == 10 and counts[1] == 7
     assert not m.SocialLink.objects.filter(url="TODO").exists()
 
 

@@ -11,10 +11,10 @@ from portfolio import models as m
 PROFILE = {
     "full_name": "Alper Sancılı",
     "headline": "Industrial Engineer · Planning, Data & Operations",
-    "tagline": "I build AI-powered solutions — websites, mobile apps, Excel models, Power BI dashboards, "
+    "tagline": "I build AI-powered solutions — websites, mobile apps, Excel models, dashboards, "
                "SQL analyses, automations and data science projects.",
     "short_intro": "Industrial engineer who turns data into decisions. I combine engineering thinking with AI tools "
-                   "to deliver end-to-end projects: from Excel and SQL analysis and Power BI dashboards to AI "
+                   "to deliver end-to-end projects: from Excel and SQL analysis and dashboards to AI "
                    "automations, data science models, and live web and mobile apps.",
     "bio": "Industrial Engineering graduate (B.Sc. 2024) with a year as an Engineering Lieutenant in the Turkish "
            "Naval Forces, planning support operations across supply, maintenance and logistics and keeping "
@@ -25,7 +25,7 @@ PROFILE = {
     "email": "alpervssn@gmail.com",
     "phone": "+90 542 795 33 57",
     "location": "Antalya, Türkiye",
-    "meta_description": "Alper Sancılı — Industrial Engineer. Websites, mobile apps, Excel, Power BI, SQL, "
+    "meta_description": "Alper Sancılı — Industrial Engineer. Websites, mobile apps, Excel, dashboards, SQL, "
                         "AI automation and data science projects.",
     "ai_content_title": "AI content creation",
     "ai_content_description": "Alongside my engineering work, I run an AI content account where I create and "
@@ -44,7 +44,7 @@ SOCIAL = [
     ("ai_content", "youtube", "https://www.youtube.com/@FortySecondWonder"),
 ]
 
-CATEGORIES = ["Excel", "SQL", "Power BI", "AI Automation", "Website", "Mobile App", "Data & ML"]
+CATEGORIES = ["Excel", "SQL", "Dashboards", "AI Automation", "Website", "Mobile App", "Data & ML"]
 
 EXPERIENCE = [
     ("Engineering Lieutenant, Support Services", "Turkish Naval Forces Command", "Türkiye",
@@ -89,10 +89,10 @@ PROJECTS = [
      "overview": "- Designed the game loop: 5-second questions, 5 categories, each round draws 20 questions at random "
                  "from a 25-question pool, plus an all-time leaderboard.\n"
                  "- Timing is measured and scores are computed on the server so results cannot be faked; rate "
-                 "limiting, automated tests and API docs.\n- A mobile version is planned."},
+                 "limiting, automated tests and API docs.\n- Native iPhone and Android apps use the same API."},
     {"title": "Peakform — fitness platform", "slug": "peakform", "date": date(2026, 1, 1), "featured": True,
      "summary": "Gamified fitness platform with AI food logging and an AI coach. Live, 305 automated tests.",
-     "categories": ["Website", "AI Automation"], "tools": ["Django", "PostgreSQL", "AI integration"],
+     "categories": ["Website"], "tools": ["Django", "PostgreSQL", "AI integration"],
      "github": "https://github.com/alpersancili/Peakform",
      "overview": "- Built solo end to end, with XP levels, streaks, badges and skill-progression trees to keep users "
                  "coming back.\n- AI food logging and an AI coach grounded in each user's data; 305 automated tests."},
@@ -122,6 +122,37 @@ PROJECTS = [
                  "- Summary sheet: SUMIFS totals by category and month, gross margin, reorder count and a monthly "
                  "revenue and profit chart.\n"
                  "- All data is made up for the sample. The workbook is in Turkish. Built with Claude Code."},
+    {"title": "RapidQuiz mobile apps for iPhone and Android", "slug": "rapidquiz-mobile-apps", "date": date(2026, 12, 2),
+     "summary": "Native SwiftUI and Jetpack Compose versions of the RapidQuiz trivia game.",
+     "categories": ["Mobile App"], "tools": ["Swift", "SwiftUI", "Kotlin", "Jetpack Compose"],
+     "overview": "- Two native apps with the same screens as the web game: home, quiz, result and leaderboard.\n"
+                 "- iPhone: Swift 6 and SwiftUI, with no third-party packages. Android: Kotlin and Jetpack Compose.\n"
+                 "- Scoring and timing stay on the server, so the app never knows the right answer early.\n"
+                 "- Both have automated tests. Built with Claude Code."},
+    {"title": "Data-quality audit before model training", "slug": "data-quality-audit", "date": date(2026, 12, 1),
+     "summary": "Finds missing values, duplicates, source bias and wrong labels before a model is trained.",
+     "categories": ["Data & ML"], "tools": ["Python", "pandas", "scikit-learn"],
+     "github": "https://github.com/alpersancili/data-quality-audit",
+     "overview": "- Known problems were added to the Wisconsin Breast Cancer dataset on purpose, so each check can be "
+                 "measured.\n"
+                 "- Found all 10 exact duplicates and all 8 near-duplicate groups.\n"
+                 "- Flagged 25 rows as likely wrong labels; 20 were real (80% precision, 91% recall).\n"
+                 "- Fixing those labels did not raise accuracy here, and the notebook explains why. "
+                 "Built with Claude Code."},
+    {"title": "Warehouse robot with reinforcement learning", "slug": "warehouse-robot-rl", "date": date(2025, 5, 29),
+     "summary": "A simulated robot learns short routes to a target in a warehouse grid.",
+     "categories": ["Data & ML"], "tools": ["Python", "Gymnasium"],
+     "github": "https://github.com/alpersancili/Warehouse-Robot-Reinforcement-Learning-Project",
+     "overview": "- Custom Gymnasium environment: a robot moves on a warehouse grid to reach a target.\n"
+                 "- Trained with Q-learning; the code can also train an A2C agent with Stable-Baselines3.\n"
+                 "- Learning project, made by following Johnny Code's YouTube tutorial series."},
+    {"title": "YouTube transcript summarizer", "slug": "youtube-transcript-summarizer", "date": date(2025, 3, 21),
+     "summary": "Web app that pulls a YouTube transcript and summarizes or translates it with Gemini.",
+     "categories": ["AI Automation"], "tools": ["Python", "Gradio", "Gemini API"],
+     "github": "https://github.com/alpersancili/YouTube-Video-Transcript-Summarizer-",
+     "overview": "- Paste a video link and the app gets the transcript.\n"
+                 "- Gemini writes a summary of 50 to 1,000 words, or a full translation.\n"
+                 "- Output in Turkish, English, German, Russian or Spanish."},
 ]
 
 
