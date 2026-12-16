@@ -19,6 +19,7 @@ def home(request):
         "categories": m.Category.objects.all(),
         "highlight_projects": sorted(_projects().filter(slug__in=HIGHLIGHT_SLUGS), key=lambda p: HIGHLIGHT_SLUGS.index(p.slug)),
         "experiences": m.Experience.objects.exclude(role__icontains="Erasmus")[:2],
+        "languages": m.Language.objects.all(),
         "skill_groups": m.SkillGroup.objects.all(),
     })
 

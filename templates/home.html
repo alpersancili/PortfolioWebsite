@@ -18,12 +18,13 @@
 </section>
 
 <section class="pb-16" aria-label="Highlights">
-  <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-zinc-200 bg-zinc-200 md:grid-cols-3 lg:grid-cols-5 dark:border-zinc-800 dark:bg-zinc-800">
+  <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-zinc-200 bg-zinc-200 md:grid-cols-3 dark:border-zinc-800 dark:bg-zinc-800">
     <div class="bg-white p-5 dark:bg-zinc-950"><dt class="text-sm text-zinc-500">Projects</dt><dd class="mt-1 text-sm font-semibold leading-6">{% for p in highlight_projects %}<a href="{% url 'portfolio:project_detail' p.slug %}" class="block hover:text-accent dark:hover:text-blue-300">{{ p.title }}</a>{% endfor %}</dd></div>
     <div class="bg-white p-5 dark:bg-zinc-950"><dt class="text-sm text-zinc-500">Areas</dt><dd class="mt-1 text-sm font-semibold leading-6">{% for c in categories|slice:":4" %}<span class="block">{{ c.name }}</span>{% endfor %}</dd></div>
     <div class="bg-white p-5 dark:bg-zinc-950"><dt class="text-sm text-zinc-500">Degree</dt><dd class="mt-1 text-lg font-semibold">B.Sc. Industrial Engineering</dd></div>
     {% if experiences %}<div class="bg-white p-5 dark:bg-zinc-950"><dt class="text-sm text-zinc-500">Experience</dt><dd class="mt-1 text-sm leading-6">{% for e in experiences %}<span class="block font-semibold">{{ e.role }}</span><span class="block text-zinc-500">{{ e.organisation }}</span>{% endfor %}</dd></div>{% endif %}
     <div class="bg-white p-5 dark:bg-zinc-950"><dt class="text-sm text-zinc-500">Erasmus+</dt><dd class="mt-1 text-sm leading-6"><span class="block font-semibold">Reinforcement learning internship</span><span class="block text-zinc-500">UNIMORE · Modena, Italy</span><span class="block font-semibold">Exchange semester, Management</span><span class="block text-zinc-500">EKA University · Riga, Latvia</span></dd></div>
+    {% if languages %}<div class="bg-white p-5 dark:bg-zinc-950"><dt class="text-sm text-zinc-500">Languages</dt><dd class="mt-1 text-sm leading-6">{% for l in languages %}<span class="block"><span class="font-semibold">{{ l.name }}</span> <span class="text-zinc-500">· {{ l.level }}</span></span>{% endfor %}</dd></div>{% endif %}
   </dl>
 </section>
 
