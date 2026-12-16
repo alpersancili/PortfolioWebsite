@@ -13,6 +13,8 @@ def home(request):
     return render(request, "home.html", {
         "featured": _projects().filter(is_featured=True)[:6],
         "categories": m.Category.objects.all(),
+        "project_count": _projects().count(),
+        "latest_project": _projects().order_by("-date", "-created_at").first(),
         "skill_groups": m.SkillGroup.objects.all(),
     })
 
