@@ -19,8 +19,8 @@
 
 <section class="pb-16" aria-label="Highlights">
   <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-zinc-200 bg-zinc-200 md:grid-cols-4 dark:border-zinc-800 dark:bg-zinc-800">
-    <div class="bg-white p-5 dark:bg-zinc-950"><dt class="text-sm text-zinc-500">Projects</dt><dd class="mt-1 text-2xl font-semibold">{{ project_count }}</dd></div>
-    <div class="bg-white p-5 dark:bg-zinc-950"><dt class="text-sm text-zinc-500">Areas</dt><dd class="mt-1 text-2xl font-semibold">{{ categories|length }}</dd></div>
+    <div class="bg-white p-5 dark:bg-zinc-950"><dt class="text-sm text-zinc-500">Projects</dt><dd class="mt-1 text-sm font-semibold leading-6">{% for p in featured|slice:":3" %}<a href="{% url 'portfolio:project_detail' p.slug %}" class="block hover:text-accent dark:hover:text-blue-300">{{ p.title }}</a>{% endfor %}</dd></div>
+    <div class="bg-white p-5 dark:bg-zinc-950"><dt class="text-sm text-zinc-500">Areas</dt><dd class="mt-1 text-sm font-semibold leading-6">{% for c in categories|slice:":4" %}<span class="block">{{ c.name }}</span>{% endfor %}</dd></div>
     <div class="bg-white p-5 dark:bg-zinc-950"><dt class="text-sm text-zinc-500">Degree</dt><dd class="mt-1 text-lg font-semibold">B.Sc. Industrial Engineering</dd></div>
     {% if latest_project %}<div class="bg-white p-5 dark:bg-zinc-950"><dt class="text-sm text-zinc-500">Latest project</dt><dd class="mt-1 text-lg font-semibold"><a href="{% url 'portfolio:project_detail' latest_project.slug %}" class="hover:text-accent dark:hover:text-blue-300">{{ latest_project.title }} →</a></dd></div>{% endif %}
   </dl>
