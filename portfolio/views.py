@@ -4,7 +4,9 @@ from django.shortcuts import get_object_or_404, render
 
 from . import models as m
 
-HIGHLIGHT_SLUGS = ["supermarket-sql-analysis", "sales-forecast-backtest", "inventory-control-sql"]
+HIGHLIGHT_SLUGS = [
+    "supermarket-sql-analysis", "excel-production-planner", "sales-forecast-backtest", "data-quality-audit",
+]
 
 
 def _projects():
@@ -16,7 +18,7 @@ def home(request):
         "featured": _projects().filter(is_featured=True)[:6],
         "categories": m.Category.objects.all(),
         "highlight_projects": sorted(_projects().filter(slug__in=HIGHLIGHT_SLUGS), key=lambda p: HIGHLIGHT_SLUGS.index(p.slug)),
-        "experiences": m.Experience.objects.all()[:2],
+        "experiences": m.Experience.objects.exclude(role__icontains="Erasmus")[:2],
         "skill_groups": m.SkillGroup.objects.all(),
     })
 
