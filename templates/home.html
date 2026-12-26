@@ -1,50 +1,59 @@
 {% extends "base.html" %}{% load portfolio_tags %}
 {% block content %}
-<section class="grid items-center gap-10 py-16 md:grid-cols-[1fr_auto] md:gap-16 md:py-24">
+<section class="relative grid items-center gap-12 pb-20 pt-14 md:grid-cols-[1fr_360px] md:gap-16 md:pb-24 md:pt-24">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 -top-24 -z-10 h-80 bg-[radial-gradient(ellipse_at_top,rgba(37,99,235,0.10),transparent_60%)] dark:bg-[radial-gradient(ellipse_at_top,rgba(96,165,250,0.12),transparent_60%)]"></div>
   <div class="order-2 md:order-1">
-    <p class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Available for new roles</p>
-    <h1 class="mt-5 text-4xl font-bold tracking-tight md:text-6xl">{{ profile.full_name|default:"Alper Sancılı" }}</h1>
-    {% if profile.headline %}<p class="mt-3 text-xl text-zinc-600 dark:text-zinc-400">{{ profile.headline }}</p>{% endif %}
-    {% if profile.tagline %}<p class="mt-6 max-w-prose text-lg">{{ profile.tagline }}</p>{% endif %}
-    {% if profile.short_intro %}<p class="mt-4 max-w-prose text-zinc-600 dark:text-zinc-400">{{ profile.short_intro }}</p>{% endif %}
-    <div class="mt-8 flex flex-wrap gap-3">
+    <p class="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs font-medium text-zinc-700 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"><span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:hidden"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span></span>Available for new roles</p>
+    <h1 class="mt-6 text-[2.6rem] font-semibold leading-[1.05] tracking-[-0.035em] md:text-6xl">{{ profile.full_name|default:"Alper Sancılı" }}</h1>
+    {% if profile.headline %}<p class="mt-4 text-lg font-medium text-zinc-500 md:text-xl dark:text-zinc-400">{{ profile.headline }}</p>{% endif %}
+    {% if profile.tagline %}<p class="mt-6 max-w-xl text-lg leading-8 text-zinc-800 dark:text-zinc-200">{{ profile.tagline }}</p>{% endif %}
+    {% if profile.short_intro %}<p class="mt-4 max-w-xl leading-7 text-zinc-600 dark:text-zinc-400">{{ profile.short_intro }}</p>{% endif %}
+    <div class="mt-9 flex flex-wrap items-center gap-3">
       <a href="{% url 'portfolio:projects' %}" class="btn btn-primary">View projects {% icon "arrow-right" "h-4 w-4" %}</a>
       {% if profile.cv_file %}<a href="{{ profile.cv_file.url }}" target="_blank" rel="noopener" class="btn">{% icon "download" "h-4 w-4" %}Download CV</a>{% endif %}
       <a href="#contact" class="btn">{% icon "mail" "h-4 w-4" %}Contact</a>
     </div>
-    {% if profile.location %}<p class="mt-6 text-sm text-zinc-500">{{ profile.location }}</p>{% endif %}
+    {% if profile.location %}<p class="mt-8 flex items-center gap-2 text-sm text-zinc-500"><span class="h-px w-6 bg-zinc-300 dark:bg-zinc-700"></span>Based in {{ profile.location }}</p>{% endif %}
   </div>
-  {% if profile.photo %}<img src="{{ profile.photo.url }}" alt="{{ profile.full_name }}" width="320" height="320" fetchpriority="high" class="order-1 h-28 w-28 rounded-full border border-zinc-200 object-cover md:order-2 md:h-80 md:w-80 md:rounded-2xl dark:border-zinc-800">{% endif %}
+  {% if profile.photo %}<div class="order-1 md:order-2">
+    <div class="relative mx-auto w-32 md:w-full">
+      <div aria-hidden="true" class="absolute -inset-3 -z-10 hidden rounded-[2rem] bg-gradient-to-br from-blue-100 via-white to-zinc-100 md:block dark:from-blue-950/60 dark:via-zinc-950 dark:to-zinc-900"></div>
+      <img src="{{ profile.photo.url }}" alt="{{ profile.full_name }}" width="360" height="360" fetchpriority="high" class="aspect-square w-full rounded-full object-cover shadow-lg ring-1 ring-zinc-900/5 md:rounded-[1.6rem] dark:ring-white/10">
+    </div>
+  </div>{% endif %}
 </section>
 
-<section class="pb-16" aria-label="Highlights">
-  <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-zinc-200 bg-zinc-200 md:grid-cols-3 dark:border-zinc-800 dark:bg-zinc-800">
-    <div class="bg-white p-5 dark:bg-zinc-950"><dt class="text-sm text-zinc-500">Projects</dt><dd class="mt-1 text-sm font-semibold leading-6">{% for p in highlight_projects %}<a href="{% url 'portfolio:project_detail' p.slug %}" class="block hover:text-accent dark:hover:text-blue-300">{{ p.title }}</a>{% endfor %}</dd></div>
-    <div class="bg-white p-5 dark:bg-zinc-950"><dt class="text-sm text-zinc-500">Areas</dt><dd class="mt-1 text-sm font-semibold leading-6">{% for c in categories|slice:":4" %}<span class="block">{{ c.name }}</span>{% endfor %}</dd></div>
-    <div class="bg-white p-5 dark:bg-zinc-950"><dt class="text-sm text-zinc-500">Degree</dt><dd class="mt-1 text-lg font-semibold">B.Sc. Industrial Engineering</dd></div>
-    {% if experiences %}<div class="bg-white p-5 dark:bg-zinc-950"><dt class="text-sm text-zinc-500">Experience</dt><dd class="mt-1 text-sm leading-6">{% for e in experiences %}<span class="block font-semibold">{{ e.role }}</span><span class="block text-zinc-500">{{ e.organisation }}</span>{% endfor %}</dd></div>{% endif %}
-    <div class="bg-white p-5 dark:bg-zinc-950"><dt class="text-sm text-zinc-500">Erasmus+</dt><dd class="mt-1 text-sm leading-6"><span class="block font-semibold">Reinforcement learning internship</span><span class="block text-zinc-500">UNIMORE · Modena, Italy</span><span class="block font-semibold">Exchange semester, Management</span><span class="block text-zinc-500">EKA University · Riga, Latvia</span></dd></div>
-    {% if languages %}<div class="bg-white p-5 dark:bg-zinc-950"><dt class="text-sm text-zinc-500">Languages</dt><dd class="mt-1 text-sm leading-6">{% for l in languages %}<span class="block"><span class="font-semibold">{{ l.name }}</span> <span class="text-zinc-500">· {{ l.level }}</span></span>{% endfor %}</dd></div>{% endif %}
+<section class="pb-20 md:pb-24" aria-label="Highlights">
+  <dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="card p-6"><dt class="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500">Selected projects</dt><dd class="mt-4 space-y-2 text-[15px] font-medium">{% for p in highlight_projects %}<a href="{% url 'portfolio:project_detail' p.slug %}" class="group flex items-center justify-between gap-3 hover:text-accent dark:hover:text-blue-400"><span>{{ p.title }}</span><span class="text-zinc-300 transition group-hover:translate-x-0.5 group-hover:text-accent dark:text-zinc-600">→</span></a>{% endfor %}</dd></div>
+    <div class="card p-6"><dt class="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500">Areas</dt><dd class="mt-4 flex flex-wrap gap-2">{% for c in categories %}<a href="{% url 'portfolio:projects' %}?category={{ c.slug }}" class="tag hover:bg-zinc-200 dark:hover:bg-zinc-700">{{ c.name }}</a>{% endfor %}</dd></div>
+    <div class="card p-6"><dt class="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500">Degree</dt><dd class="mt-4"><span class="block text-lg font-semibold tracking-tight">B.Sc. Industrial Engineering</span><span class="mt-1 block text-sm text-zinc-500">Thesis: computer vision for metal surface defects</span></dd></div>
+    {% if experiences %}<div class="card p-6"><dt class="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500">Experience</dt><dd class="mt-4 space-y-3">{% for e in experiences %}<div><span class="block text-[15px] font-medium">{{ e.role }}</span><span class="block text-sm text-zinc-500">{{ e.organisation }}</span></div>{% endfor %}</dd></div>{% endif %}
+    <div class="card p-6"><dt class="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500">Erasmus+</dt><dd class="mt-4 space-y-3"><div><span class="block text-[15px] font-medium">Reinforcement learning internship</span><span class="block text-sm text-zinc-500">UNIMORE · Modena, Italy</span></div><div><span class="block text-[15px] font-medium">Exchange semester, Management</span><span class="block text-sm text-zinc-500">EKA University · Riga, Latvia</span></div></dd></div>
+    {% if languages %}<div class="card p-6"><dt class="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500">Languages</dt><dd class="mt-4 space-y-2">{% for l in languages %}<div class="flex items-baseline justify-between gap-3 text-[15px]"><span class="font-medium">{{ l.name }}</span><span class="text-sm text-zinc-500">{{ l.level }}</span></div>{% endfor %}</dd></div>{% endif %}
   </dl>
 </section>
 
-{% if categories %}<section class="pb-16" aria-labelledby="build-title">
-  <h2 id="build-title" class="section-title">What I build</h2>
-  <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">{% for c in categories %}
-    <li><a href="{% url 'portfolio:projects' %}?category={{ c.slug }}" class="flex h-full flex-col items-start gap-3 rounded-lg border border-zinc-200 p-4 text-sm font-medium hover:border-accent hover:text-accent dark:border-zinc-800 dark:hover:border-blue-400 dark:hover:text-blue-300">{% icon c.slug "h-5 w-5" %}{{ c.name }}</a></li>
-  {% endfor %}</ul>
-</section>{% endif %}
-
-<section class="border-t border-zinc-200 py-16 dark:border-zinc-800" aria-labelledby="featured-title">
-  <div class="flex items-baseline justify-between"><h2 id="featured-title" class="section-title">Featured projects</h2><a href="{% url 'portfolio:projects' %}" class="text-sm text-accent hover:underline dark:text-blue-300">All projects →</a></div>
+<section class="section section-rule" aria-labelledby="featured-title">
+  <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+    <div><p class="eyebrow">Work</p><h2 id="featured-title" class="section-heading mt-2">Featured projects</h2><p class="section-lead">End-to-end work across data, operations and product, each with code on GitHub.</p></div>
+    <a href="{% url 'portfolio:projects' %}" class="link-arrow">All projects {% icon "arrow-right" "h-4 w-4" %}</a>
+  </div>
   {% if featured %}<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{% for project in featured %}{% include "partials/project_card.html" %}{% endfor %}</div>
   {% else %}<p class="text-zinc-500">Projects coming soon.</p>{% endif %}
 </section>
 
-{% if skill_groups %}<section class="border-t border-zinc-200 py-16 dark:border-zinc-800" aria-labelledby="skills-title">
-  <h2 id="skills-title" class="section-title">What I work with</h2>
-  <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">{% for g in skill_groups %}
-    <div><h3 class="font-semibold">{{ g.title }}</h3><p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">{{ g.item_list|join:" · " }}</p></div>
+{% if categories %}<section class="section section-rule" aria-labelledby="build-title">
+  <p class="eyebrow">Capabilities</p><h2 id="build-title" class="section-heading mt-2">What I build</h2>
+  <ul class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">{% for c in categories %}
+    <li><a href="{% url 'portfolio:projects' %}?category={{ c.slug }}" class="card card-hover flex h-full flex-col items-start gap-4 p-4 text-sm font-medium"><span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-accent dark:bg-blue-950/60 dark:text-blue-400">{% icon c.slug "h-[18px] w-[18px]" %}</span>{{ c.name }}</a></li>
+  {% endfor %}</ul>
+</section>{% endif %}
+
+{% if skill_groups %}<section class="section section-rule" aria-labelledby="skills-title">
+  <p class="eyebrow">Toolkit</p><h2 id="skills-title" class="section-heading mt-2">What I work with</h2>
+  <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{% for g in skill_groups %}
+    <div class="card p-6"><h3 class="font-semibold">{{ g.title }}</h3><ul class="mt-4 flex flex-wrap gap-1.5">{% for item in g.item_list %}<li class="tag">{{ item }}</li>{% endfor %}</ul></div>
   {% endfor %}</div>
 </section>{% endif %}
 

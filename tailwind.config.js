@@ -4,7 +4,7 @@ module.exports = {
   content: ["./templates/**/*.html", "./portfolio/**/*.py", "./static/js/**/*.js"],
   theme: {
     extend: {
-      colors: { accent: "#1E40AF" },
+      colors: { accent: "#2563EB" },
       maxWidth: { prose: "70ch" },
     },
   },
